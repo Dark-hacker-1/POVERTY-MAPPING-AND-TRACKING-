@@ -1,117 +1,155 @@
-# Poverty Mapping & Tracking
+🌍 Poverty Mapping & Tracking
 
-A community-powered issue reporting, mapping and volunteer coordination web app. Built with React, Vite, TypeScript, Tailwind CSS, Supabase Auth/Postgres/Storage/Realtime and Leaflet/OpenStreetMap.
+A Community-Powered Platform to Report, Map and Resolve Local Problems
 
-> **Important:** This repository is an implementation scaffold that becomes data-backed after you connect your own Supabase project and apply the migration. It does not contain live credentials, users, demo reports, fake statistics, or sample map pins. A production launch still requires configuration, review of the policies against your local requirements, and end-to-end testing.
+Poverty Mapping & Tracking is a web-based community platform designed to help citizens report local problems, enable volunteers to resolve them, and promote transparency through public issue tracking.
 
-## Features included
+🚀 Live Project
 
-- Public home feed and issue detail pages; no account required to browse.
-- Live public issue feed and map backed by the `public_issues` view; realtime refresh when issue records change.
-- Citizen/volunteer email registration and login, password reset, role stored in the database.
-- Citizen report form with photo upload and browser geolocation/manual coordinates.
-- Volunteer join workflow, radius preference, task list and completion evidence upload.
-- Citizen-only resolution review RPC; verified fixes page only lists `RESOLVED` records.
-- Supabase SQL schema, RLS policies, storage buckets, PostGIS nearby-issue RPC, and status history.
-- Responsive layout inspired by the supplied CarePulse-style reference screenshots.
+- Live Website: https://agent-6b2614617d6a4ac7--poverty-mapping-tracking.netlify.app/
+- Supabase Project URL: https://ldrvlwcjbwttuzsnwbab.supabase.co
+- Source Code: Available in this GitHub repository.
 
-## 1. Requirements
+🎯 Project Objective
 
-- Node.js 20 or later and npm
-- A Supabase project
-- Git and a GitHub account
-- A Vercel account for deployment
+The main objective is to create a community-driven digital platform where citizens can report local problems with evidence and location details, while volunteers can take responsibility for resolving those problems.
 
-## 2. Run locally
+The platform aims to encourage community participation, improve accountability and support transparent problem resolution.
 
-```bash
+✨ Key Features
+
+👤 Citizen Features
+
+- Citizen registration and login.
+- Report local community problems.
+- Upload photographs and supporting evidence.
+- Provide location information.
+- Track the status of submitted reports.
+- View public reports and resolution updates.
+
+🤝 Volunteer Features
+
+- Volunteer registration and login.
+- Discover nearby community problems.
+- Claim responsibility for eligible reports.
+- Update problem resolution status.
+- Upload proof of completed work.
+
+🌐 Public Transparency
+
+- Publicly accessible homepage.
+- View community-reported problems.
+- Track issue progress and resolution.
+- Promote transparency and accountability.
+
+🗺️ Location-Based Mapping
+
+- Interactive map integration.
+- Location-based issue reporting.
+- Nearby problem discovery for volunteers.
+
+🛠️ Technologies Used
+
+Technology| Purpose
+React| Frontend development
+TypeScript| Type-safe development
+Vite| Development and build tool
+Supabase| Backend and database
+Supabase Authentication| User registration and login
+Supabase Storage| Evidence and image storage
+Leaflet| Interactive maps
+React Router| Application navigation
+Lucide React| Icons
+Netlify| Website deployment
+GitHub| Source code management
+
+🏗️ System Architecture
+
+1. Frontend: React and TypeScript provide the user interface.
+2. Authentication: Supabase manages user registration and login.
+3. Database: Supabase stores user profiles and community issue information.
+4. Storage: Supabase Storage manages uploaded evidence.
+5. Mapping: Leaflet provides interactive location-based maps.
+6. Deployment: Netlify hosts the publicly accessible application.
+
+⚙️ Installation and Setup
+
+Prerequisites
+
+- Node.js
+- npm
+- Git
+- Supabase account
+
+
+Install Dependencies
+
 npm install
-cp .env.example .env
-```
 
-Set the following values in `.env` from **Supabase → Project Settings → API**:
+Configure Environment Variables
 
-```env
-VITE_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
-VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
-```
+Create a ".env" file in the project root:
 
-Then run:
+VITE_SUPABASE_URL=https://ldrvlwcjbwttuzsnwbab.supabase.co
+VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY
 
-```bash
+Use only the frontend-safe Supabase publishable or legacy anon key. Never expose secret or service-role keys.
+
+Run Locally
+
 npm run dev
-```
 
-## 3. Configure Supabase
+Build for Production
 
-1. Open the Supabase SQL Editor.
-2. Run `supabase/migrations/0001_initial_schema.sql`.
-3. Confirm the `problem-evidence`, `resolution-evidence`, and `profile-avatars` Storage buckets exist.
-4. In **Authentication → Providers**, enable Email. Configure email confirmation and your SMTP provider for production.
-5. In **Authentication → URL Configuration**, add your local URL (for example `http://localhost:5173`) and your deployed Vercel URL to the allowed redirect URLs.
-6. In **Database → Replication**, enable Realtime for `public.issues` if you want the live issue-feed refresh.
-7. Keep RLS enabled. Never put the Supabase service-role key in a `VITE_` variable or frontend code.
+npm run build
 
-The signup trigger creates the profile and assigns only `citizen` or `volunteer`. The database role guard prevents a user from changing their role through a normal profile update. Public issue details intentionally omit the street address and reporter contact details.
+The production build will be generated in the "dist" directory.
 
-### Storage and public evidence
+🔐 Security
 
-The migration creates public-read evidence buckets because public transparency pages need to display citizen-consented evidence. The report form requires the reporter to affirm public photo consent. For a stricter privacy model, switch buckets to private and replace public URLs with signed-URL retrieval throughout the UI. Review file size/type limits and retention requirements before launch.
+- Supabase Authentication for account management.
+- Row Level Security (RLS) for database access control.
+- Protected backend operations.
+- Environment variables for configuration.
+- Public access is limited to information intended for public viewing.
 
-## 4. GitHub
+🌱 Social Impact
 
-Create an empty repository on GitHub, then from this project directory:
+This project supports SDG 10 – Reduced Inequalities by encouraging inclusive community participation and providing a digital platform for identifying and addressing local problems.
 
-```bash
-git init
-git add .
-git commit -m "Initial Poverty Mapping and Tracking app"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-git push -u origin main
-```
+It promotes:
 
-Do not commit `.env`. It is ignored by `.gitignore`.
+- Equal opportunities for community participation.
+- Volunteer engagement.
+- Public accountability.
+- Accessible problem reporting.
+- Transparent community development.
 
-## 5. Deploy to Vercel
+🔮 Future Enhancements
 
-1. In Vercel choose **Add New → Project** and import the GitHub repository.
-2. Framework preset: **Vite**. Build command: `npm run build`. Output directory: `dist`.
-3. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` under Project → Settings → Environment Variables.
-4. Deploy, then add the Vercel URL to Supabase Auth redirect URLs.
-5. Push future changes to GitHub; Vercel will build and deploy them automatically.
+- Advanced location-based notifications.
+- Improved analytics and reporting dashboards.
+- Community participation statistics.
+- Enhanced volunteer activity tracking.
+- Multilingual support.
+- Improved mobile experience.
 
-`vercel.json` is included to route client-side React Router paths back to `index.html`.
+👨‍💻 Project Information
 
-## 6. Main routes
+Project Name: Poverty Mapping & Tracking
 
-- `/` public home and live transparency feed
-- `/issues` public searchable issue feed
-- `/issues/:id` public issue details
-- `/map` public interactive issue map
-- `/verified` citizen-confirmed resolutions
-- `/login`, `/register`
-- `/report` citizen reporting form
-- `/dashboard` role-specific personal workspace
-- `/volunteers` volunteer registration information
+Project Category: Social Impact / Community Development
 
-## 7. Database objects
+Development Stack: React, TypeScript, Supabase and Netlify
 
-Tables: `profiles`, `issues`, `issue_volunteers`, `issue_evidence`, `issue_comments`, `issue_supports`, `issue_status_history`, `notifications`.
+Deployment Platform: Netlify
 
-View: `public_issues`.
+Database and Backend: Supabase
 
-RPC functions: `nearby_open_issues`, `join_issue`, `submit_resolution_evidence`, `citizen_review_resolution`.
+---
 
-## 8. Before production
+Project Vision
 
-- Run `npm run typecheck` and `npm run build`.
-- Test signup, email confirmation, login, password reset, signout and both roles.
-- Test issue reporting, upload failures, duplicate volunteer joins, leaving assignments, evidence review and disputes with separate citizen and volunteer accounts.
-- Add rate limiting / abuse reporting and moderation/retention procedures appropriate to your community.
-- Complete the remaining UI flows for comments/history/notifications and volunteer task progress before describing those features as fully operational.
-- Have a Supabase security reviewer inspect RLS, Storage policies, RPC grants and role escalation protections. The SQL is a starter baseline, not a substitute for a security audit.
+"Empowering communities through technology, transparency and collective action."
 
-## License
-
-Choose and add a license before publishing the repository publicly.
+Built for a better future. 🌍
