@@ -1,8 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: #172b2a;
   background: #f8fafc;
   font-synthesis: none;
@@ -13,6 +16,25 @@
   box-sizing: border-box;
 }
 
+h1,
+h2,
+h3 {
+  font-family: 'Manrope', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+::selection {
+  background: #99f6e4;
+  color: #134e4a;
+}
+
+.hero-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom right, black, transparent 75%);
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -21,14 +43,22 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background: #f8fafc;
 }
 
-button, input, textarea, select {
+button,
+input,
+textarea,
+select {
   font: inherit;
 }
 
 button {
   cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
 }
 
 a {
@@ -42,4 +72,28 @@ img {
 
 #root {
   min-height: 100vh;
+}
+
+@layer components {
+  .field {
+    @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/20;
+  }
+
+  .field-label {
+    @apply flex flex-col gap-1.5 text-sm font-semibold text-slate-700;
+  }
+
+  .field-label .field {
+    @apply font-normal;
+  }
+}
+
+.leaflet-container {
+  z-index: 1;
+  font-family: inherit;
+}
+
+.custom-pin {
+  background: transparent;
+  border: 0;
 }
