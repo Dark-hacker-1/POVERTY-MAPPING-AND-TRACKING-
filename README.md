@@ -26,6 +26,7 @@ The platform aims to encourage community participation, improve accountability a
 - Provide location information.
 - Track the status of submitted reports.
 - View public reports and resolution updates.
+- Receive live report, comment, volunteer, and completion updates without refreshing the page.
 
 🤝 Volunteer Features
 
@@ -34,6 +35,8 @@ The platform aims to encourage community participation, improve accountability a
 - Claim responsibility for eligible reports.
 - Update problem resolution status.
 - Upload proof of completed work.
+- Earn 10 credits for each citizen-approved completed task.
+- Unlock First Fix, Helping Hand, and Community Champion badges at 1, 5, and 10 approved tasks.
 
 🌐 Public Transparency
 
@@ -44,9 +47,10 @@ The platform aims to encourage community participation, improve accountability a
 
 🗺️ Location-Based Mapping
 
-- Interactive map integration.
-- Location-based issue reporting.
+- Interactive map integration with India-wide and Tamil Nadu district views.
+- Location-based issue reporting with state, district, and status filters.
 - Nearby problem discovery for volunteers.
+- Bundled, simplified LGD boundary data with attribution in `public/data/README.md`.
 
 🛠️ Technologies Used
 
@@ -94,6 +98,10 @@ VITE_SUPABASE_URL=https://ldrvlwcjbwttuzsnwbab.supabase.co
 VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY
 
 Use only the frontend-safe Supabase publishable or legacy anon key. Never expose secret or service-role keys.
+
+Apply the database migrations in order (`0001_initial_schema.sql`, `0002_fix_application_bugs.sql`, `0003_volunteer_rewards.sql`, then `0004_realtime_updates.sql`) using the Supabase SQL editor or your Supabase CLI workflow. The later migrations fix status auditing, volunteer joins, nearby discovery, row-level access rules, volunteer credits/badges, and the public-safe realtime event stream. Supabase Realtime must be enabled for the project; the header shows the connection status.
+
+Realtime sends change signals rather than broadcasting issue rows. After applying `0004_realtime_updates.sql`, confirm that **Database → Publications → supabase_realtime** includes `realtime_issue_events`. Public visitors receive public signals; signed-in users also receive generic private refresh signals without private issue fields.
 
 Run Locally
 

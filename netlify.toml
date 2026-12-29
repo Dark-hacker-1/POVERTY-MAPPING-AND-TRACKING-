@@ -1,0 +1,15 @@
+[build]
+  # Vite, TypeScript, and the React plugin are build-time dev dependencies.
+  # Include them even when Netlify sets NODE_ENV=production.
+  command = "npm ci --include=dev && npm run build"
+  publish = "dist"
+
+[build.environment]
+  # The locked Supabase SDK requires Node.js 22 or newer.
+  NODE_VERSION = "22"
+
+# BrowserRouter needs the SPA fallback for direct visits to /issues, /map, etc.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
